@@ -21,7 +21,7 @@ def increment():
 def increment_with_lock(lock):
     global counter_lock
     for _ in range(INCREMENT_PER_THREAD):
-        this is the critical section where we are trying to increment the counter variable and we want to make sure that only one thread can access this section at a time so we will use a lock to synchronize access to the counter variable. Each thread will acquire the lock before incrementing the counter and release it afterward. This ensures that only one thread can modify the counter at a time, preventing race conditions and ensuring that all increments are accounted for.
+       # this is the critical section where we are trying to increment the counter variable and we want to make sure that only one thread can access this section at a time so we will use a lock to synchronize access to the counter variable. Each thread will acquire the lock before incrementing the counter and release it afterward. This ensures that only one thread can modify the counter at a time, preventing race conditions and ensuring that all increments are accounted for.
         with lock: #this internally uses lock.acquire and lock.release .... we can use those methods individually when we want some custom code around acquiring lock or setting some timeout for acquiring lock etc
             current = counter_lock
             time.sleep(0)  # Simulate some work being done
